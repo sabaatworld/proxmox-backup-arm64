@@ -100,7 +100,7 @@ function select_package() {
 		echo "Unknown repo ${repo}" >&2
 		return 1
 	fi
-	url_base=http://download.proxmox.com/debian/${repo}
+	url_base=https://download.proxmox.com/debian/${repo}
 
 	version_target=0.0
 	file_target=
@@ -269,10 +269,10 @@ fi
 [ ! -d "${SOURCES}" ] && mkdir -p "${SOURCES}"
 
 echo "Download packages list from proxmox devel repository"
-PACKAGES_DEVEL_AMD64=$(load_packages http://download.proxmox.com/debian/devel/dists/trixie/main/binary-amd64/Packages.gz)
-PACKAGES_DEVEL_ARM64=$(load_packages http://download.proxmox.com/debian/devel/dists/trixie/main/binary-arm64/Packages.gz)
+PACKAGES_DEVEL_AMD64=$(load_packages https://download.proxmox.com/debian/devel/dists/trixie/main/binary-amd64/Packages.gz)
+PACKAGES_DEVEL_ARM64=$(load_packages https://download.proxmox.com/debian/devel/dists/trixie/main/binary-arm64/Packages.gz)
 echo "Download packages list from pbs-test repository"
-PACKAGES_PBS=$(load_packages http://download.proxmox.com/debian/pbs/dists/trixie/pbs-test/binary-amd64/Packages.gz)
+PACKAGES_PBS=$(load_packages https://download.proxmox.com/debian/pbs/dists/trixie/pbs-test/binary-amd64/Packages.gz)
 
 echo "Download dependencies"
 EXTJS_VER=(">=" "7~")
@@ -300,6 +300,8 @@ fi
 echo "Install build dependencies"
 ${SUDO} apt install -y "${packages_install[@]}"
 
+# pick dependency versions this pinned toolchain can compile
+export CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS=fallback
 cat <<EOF >rust-toolchain.toml
 [toolchain]
 channel="1.95.0"

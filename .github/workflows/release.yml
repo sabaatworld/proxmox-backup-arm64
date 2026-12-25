@@ -9,9 +9,6 @@ on:
         description: Version
         options:
         - 4.x
-  push:
-    tags:
-      - 4.**
 
 jobs:
   build:
@@ -57,13 +54,16 @@ jobs:
         df -h
         baseimage="debian:trixie-slim"
         docker buildx build --build-arg baseimage=${baseimage} --platform linux/arm64 -f .github/Dockerfile.installtest .
+    - name: Checksums
+      run: cd packages && sha256sum -- *.deb > SHA256SUMS && cat SHA256SUMS
     - name: Release packages
       run: |
-        gh release create ${DEB_VERSION} \
+        gh release create ${DEB_VERSION}-fork.${GITHUB_RUN_NUMBER} \
+          --target "${GITHUB_SHA}" \
           --title "Version ${DEB_VERSION} (${DEB_DIST})" \
           --notes-file .github/PREBUILD.md \
           --draft \
           --latest=false \
-          packages/*.deb
+          packages/*.deb packages/SHA256SUMS
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
