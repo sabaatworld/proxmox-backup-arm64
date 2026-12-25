@@ -88,7 +88,7 @@ function select_package() {
 	repo=${1}
 	package_name=${2}
 	version_test=("${3}" "${4}")
-	url_base=http://download.proxmox.com/debian/${repo}
+	url_base=https://download.proxmox.com/debian/${repo}
 	if [[ "${repo}" == "pbs" ]]; then
 		packages_target=${PACKAGES_PBS}
 	elif [[ "${repo}" == "devel" ]]; then
@@ -262,9 +262,9 @@ fi
 [ ! -d "${SOURCES}" ] && mkdir -p "${SOURCES}"
 
 echo "Download packages list from proxmox devel repository"
-PACKAGES_DEVEL=$(load_packages http://download.proxmox.com/debian/devel/dists/bookworm/main/binary-amd64/Packages.gz)
+PACKAGES_DEVEL=$(load_packages https://download.proxmox.com/debian/devel/dists/bookworm/main/binary-amd64/Packages.gz)
 echo "Download packages list from pbs-no-subscription repository"
-PACKAGES_PBS=$(load_packages http://download.proxmox.com/debian/pbs/dists/bookworm/pbs-no-subscription/binary-amd64/Packages.gz)
+PACKAGES_PBS=$(load_packages https://download.proxmox.com/debian/pbs/dists/bookworm/pbs-no-subscription/binary-amd64/Packages.gz)
 
 echo "Download dependencies"
 EXTJS_VER=(">=" "7~")
@@ -287,7 +287,7 @@ if [ "${BUILD_PACKAGE}" = "server" ]; then
 fi
 # download patched librust-h2 version
 if [ ! -e ${PACKAGES_BUILD}/librust-h2-dev_0.4.7-3~bpo12+pve1_amd64.deb ]; then
-	curl -sSfL "http://download.proxmox.com/debian/devel/dists/bookworm/main/binary-amd64/librust-h2-dev_0.4.7-3~bpo12%2Bpve1_amd64.deb" \
+	curl -sSfL "https://download.proxmox.com/debian/devel/dists/bookworm/main/binary-amd64/librust-h2-dev_0.4.7-3~bpo12%2Bpve1_amd64.deb" \
 		-o "${PACKAGES_BUILD}/librust-h2-dev_0.4.7-3~bpo12+pve1_amd64.deb"
 fi
 

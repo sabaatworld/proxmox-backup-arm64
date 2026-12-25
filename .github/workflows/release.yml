@@ -9,9 +9,6 @@ on:
         description: Version
         options:
         - 3.x
-  push:
-    tags:
-      - 3.**
 
 jobs:
   build:
@@ -59,12 +56,15 @@ jobs:
         df -h
         baseimage="debian:bookworm-slim"
         docker buildx build --build-arg baseimage=${baseimage} --platform linux/arm64 -f .github/Dockerfile.installtest .
+    - name: Checksums
+      run: cd packages && sha256sum -- *.deb > SHA256SUMS && cat SHA256SUMS
     - name: Release packages
       uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
       with:
-        artifacts: "packages/*.deb"
+        artifacts: "packages/*.deb,packages/SHA256SUMS"
         bodyFile: ".github/PREBUILD.md"
-        tag:  ${{ env.DEB_VERSION }}
+        tag: ${{ env.DEB_VERSION }}-fork.${{ github.run_number }}
+        commit: ${{ github.sha }}
         name: Version ${{ env.DEB_VERSION }} (${{ env.DEB_DIST }})
         draft: true
         makeLatest: false

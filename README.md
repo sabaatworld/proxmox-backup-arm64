@@ -2,6 +2,26 @@
 Script for building Proxmox Backup Server 3.x for Debian/Bookworm<br />
 At least 4 GB are required for compiling. On devices with low memory, SWAP must be used (see help section).
 
+## Fork Maintenance (Syncing with Upstream)
+
+`stable-3` (PBS 3) and `main` (PBS 4) carry this fork's commits on top of
+`wofferl/proxmox-backup-arm64`. History is not rewritten. Read the incoming
+changes, including `build.sh`, patches and workflows, before merging them.
+
+```bash
+git remote add upstream https://github.com/wofferl/proxmox-backup-arm64.git  # once
+git fetch upstream
+git checkout stable-3                                  # or main
+git log --oneline HEAD..upstream/stable-3              # or upstream/main
+git diff HEAD...upstream/stable-3
+git merge upstream/stable-3
+git push origin stable-3
+```
+
+This fork downloads over HTTPS, releases only through a manual workflow run
+(tag `<version>-fork.<run number>`, draft, with `SHA256SUMS`) and has no tag
+trigger.
+
 ## Download pre-built packages
 You can find unoffical debian packages for bookworm that are created with the build.sh script and github actions at https://github.com/wofferl/proxmox-backup-arm64/releases.
 
