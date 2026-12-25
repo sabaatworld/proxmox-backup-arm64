@@ -198,6 +198,8 @@ while [ "$#" -ge 1 ]; do
 	cross)
 		PACKAGE_ARCH=arm64
 		BUILD_PROFILES=${BUILD_PROFILES}",cross"
+		# host-side build scripts must not get the arm64 compiler
+		export HOST_CC=gcc HOST_CXX=g++
 		export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=/usr/bin/aarch64-linux-gnu-gcc
 		export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_RUNNER=qemu-aarch64
 		export CARGO_BUILD_TARGET=aarch64-unknown-linux-gnu
@@ -294,6 +296,8 @@ fi
 echo "Install build dependencies"
 ${SUDO} apt install -y "${packages_install[@]}"
 
+# pick dependency versions this pinned toolchain can compile
+export CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS=fallback
 cat <<EOF >rust-toolchain.toml
 [toolchain]
 channel="1.88.0"
